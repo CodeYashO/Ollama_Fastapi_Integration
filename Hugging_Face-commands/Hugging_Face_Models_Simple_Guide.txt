@@ -1,0 +1,104 @@
+Hugging Face Models (Simple Guide)
+
+There are 2 ways to use Hugging Face models.
+
+================================================== 1. Public Model (No
+Login Required) ==================================================
+
+Example: - Qwen - Phi - Many Mistral models
+
+Install:
+
+pip install transformers torch
+
+Python:
+
+from transformers import AutoTokenizer, AutoModelForCausalLM
+
+model_name = “Qwen/Qwen3-0.6B”
+
+tokenizer = AutoTokenizer.from_pretrained(model_name) model =
+AutoModelForCausalLM.from_pretrained(model_name)
+
+What happens? 1. Checks Hugging Face Hub. 2. Downloads the model (first
+time only). 3. Saves it in the local cache. 4. Next time it loads from
+your computer.
+
+================================================== 2. Private or Gated
+Model (Login Required)
+==================================================
+
+Examples: - Many Meta Llama models - Private organization models
+
+Step 1: Install Hugging Face CLI
+
+Mac (Homebrew):
+
+brew install huggingface-cli
+
+If brew does not provide it or you prefer Python:
+
+pip install -U huggingface_hub
+
+Step 2: Create an Access Token
+
+Hugging Face → Settings → Access Tokens → New Token
+
+Copy the token.
+
+Example:
+
+hf_xxxxxxxxxxxxxxxxx
+
+Step 3: Login
+
+New command:
+
+hf auth login
+
+(Older command)
+
+huggingface-cli login
+
+Paste your token.
+
+Check login:
+
+hf auth whoami
+
+Step 4: Load the model
+
+from transformers import AutoTokenizer, AutoModelForCausalLM
+
+model_name = “meta-llama/Llama-3.2-3B-Instruct”
+
+tokenizer = AutoTokenizer.from_pretrained(model_name) model =
+AutoModelForCausalLM.from_pretrained(model_name)
+
+What happens? 1. Transformers finds your saved token. 2. Hugging Face
+checks your permission. 3. Downloads the model. 4. Saves it in the local
+cache.
+
+================================================== Alternative (Without
+CLI Login) ==================================================
+
+from transformers import AutoTokenizer, AutoModelForCausalLM
+
+token = “hf_xxxxxxxxx”
+
+tokenizer = AutoTokenizer.from_pretrained(
+“meta-llama/Llama-3.2-3B-Instruct”, token=token )
+
+model = AutoModelForCausalLM.from_pretrained(
+“meta-llama/Llama-3.2-3B-Instruct”, token=token )
+
+================================================== Summary
+==================================================
+
+Public Model - No login - No token - Just use from_pretrained()
+
+Private/Gated Model - Login required - Access token required - Then use
+from_pretrained()
+
+Once a model is downloaded, it is cached locally. Next time it loads
+from your computer instead of downloading again.

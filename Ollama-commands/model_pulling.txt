@@ -1,0 +1,12 @@
+######## This file has commands for pulling the ollama model using docker and also it's execution command  ########
+
+# Downloading the model 
+docker exec -it ollama ollama pull llama3.2
+
+# Showing the list of Downloaded models
+docker exec -it ollama ollama list
+
+# Running the model in terminal
+docker exec -it ollama ollama run llama3.2
+
+Steps : first download the model and after that use it's name in code. 
